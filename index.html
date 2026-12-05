@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUBIXGAMES: Unity tools and games</title>
+<meta name="description" content="RUBIXGAMES builds Unity Editor tools and mobile games. See what has shipped, what is in testing, and how to get in touch.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root{
+    --ink:#0e1218;
+    --panel:#161c26;
+    --line:#263042;
+    --text:#e8edf5;
+    --muted:#98a4b8;
+    --blue:#4c8dff;
+    --green:#3ddc97;
+    --amber:#f5b942;
+    --mono:"Cascadia Mono","Consolas","SFMono-Regular","Menlo",monospace;
+    --sans:"Bahnschrift","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6}
+  a{color:var(--blue)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+  header.top{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+  .mark{font-family:var(--mono);font-size:15px;color:var(--green);letter-spacing:.02em}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:14px 0 18px;font-weight:700;letter-spacing:-.01em;max-width:18ch}
+  .lede{color:var(--muted);max-width:56ch;margin:0}
+  nav.jump{margin-top:28px;display:flex;gap:22px;font-size:16px}
+  nav.jump a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  nav.jump a:hover{border-color:var(--blue)}
+
+  h2{font-size:15px;font-family:var(--mono);font-weight:600;color:var(--muted);margin:0 0 28px;letter-spacing:.02em}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+
+  .entry{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 32px;padding-bottom:56px}
+  .entry:last-child{padding-bottom:0}
+  .when{font-family:var(--mono);font-size:14px;color:var(--muted);padding-top:6px}
+  .entry h3{margin:0 0 8px;font-size:28px;line-height:1.2;font-weight:700}
+  .tagline{margin:0 0 16px;color:var(--muted)}
+  .status{display:inline-block;font-family:var(--mono);font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);margin-bottom:14px}
+  .status.live{color:var(--green);border-color:#1f5b45}
+  .status.review{color:var(--amber);border-color:#6a5220}
+  .status.testing{color:var(--blue);border-color:#254a85}
+  .cover{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin:18px 0}
+  .strip{display:flex;gap:12px;overflow-x:auto;padding:4px 0 14px;margin:0 0 6px;scroll-snap-type:x proximity}
+  .strip img{height:170px;width:auto;border-radius:8px;border:1px solid var(--line);scroll-snap-align:start;flex:0 0 auto}
+  ul.points{margin:14px 0 18px;padding-left:20px;color:#cdd6e4}
+  ul.points li{margin:4px 0}
+  .links{display:flex;gap:18px;flex-wrap:wrap;font-size:16px}
+
+  .contact p{margin:0 0 10px;color:var(--muted);max-width:56ch}
+  .mail{font-size:22px;font-weight:600;color:var(--text);text-decoration:none;border-bottom:2px solid var(--blue)}
+  footer{padding:36px 0 64px;color:var(--muted);font-size:14px;font-family:var(--mono)}
+
+  @media (max-width:640px){
+    .entry{grid-template-columns:minmax(0,1fr)}
+    .when{padding-top:0}
+    header.top{padding-top:48px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">RUBIXGAMES</div>
+    <h1>Unity tools and games, built one release at a time.</h1>
+    <p class="lede">An independent studio in Nairobi. Below is everything we have shipped or have in testing, newest first, with a way to reach us if something breaks.</p>
+    <nav class="jump" aria-label="Page sections">
+      <a href="#releases">Releases</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="releases">
+    <div class="wrap">
+      <h2>RELEASES</h2>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>CONTACT</h2>
+      <p>Questions, bug reports and support requests for any release go to one address. Please include the product name and your Unity or Android version.</p>
+      <a class="mail" href="mailto:rubixgames69@gmail.com">rubixgames69@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span id="year"></span> RUBIXGAMES. All product names belong to their owners.</div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   ADD A NEW RELEASE: copy one block below, paste it at the TOP of
+   this list, and change the text. Newest goes first.
+
+   status:  "live"     = available now
+            "review"   = submitted, waiting for approval
+            "testing"  = in testing, not public yet
+   images:  optional list of files from the img folder
+   cover:   optional single wide image from the img folder
+   links:   optional list of { text, url }
+------------------------------------------------------------------- */
+const RELEASES = [
+  {
+    when: "Dec 2026",
+    name: "DevLog: Project and Team Organizer",
+    status: "review",
+    statusText: "Submitted to the Unity Asset Store",
+    tagline: "Plan, track and document your Unity project without leaving the Editor.",
+    cover: "devlog-cover.jpg",
+    coverAlt: "DevLog window docked in the Unity Editor",
+    points: [
+      "Scene notes, tasks and bugs, goals, audio notes and screenshots in one window",
+      "Create one task per selected object, with Scene View highlights by priority",
+      "Design notes with character cards and art direction reference images",
+      "Export a standalone HTML or Markdown report to share with your team",
+      "Works fully offline: no accounts, analytics or network calls. Editor-only, so nothing is added to your builds"
+    ],
+    images: [
+      { file: "devlog-dashboard.jpg", alt: "DevLog dashboard with goals and tasks needing attention" },
+      { file: "devlog-tasks.jpg", alt: "DevLog task list and editor" },
+      { file: "devlog-characters.jpg", alt: "DevLog character cards in the design tab" },
+      { file: "devlog-reports.jpg", alt: "DevLog report export" }
+    ],
+    links: []
+  },
+  {
+    when: "2026",
+    name: "GridPulse",
+    status: "testing",
+    statusText: "In closed testing on Google Play",
+    tagline: "A portrait puzzle game for your phone with several short, satisfying puzzle types.",
+    points: [
+      "Number Slide, Pipe Flow, Music Pads and more, on boards from 3x3 to 5x5",
+      "Levels with stars and points, themes that change the whole look, and calm ambient music",
+      "Built with Unity for Android"
+    ],
+    images: [],
+    links: []
+  }
+];
+
+const list = document.getElementById("list");
+RELEASES.forEach(function (r) {
+  const el = document.createElement("article");
+  el.className = "entry";
+
+  const when = document.createElement("div");
+  when.className = "when";
+  when.textContent = r.when;
+  el.appendChild(when);
+
+  const body = document.createElement("div");
+
+  const status = document.createElement("span");
+  status.className = "status " + r.status;
+  status.textContent = r.statusText;
+  body.appendChild(status);
+
+  const h = document.createElement("h3");
+  h.textContent = r.name;
+  body.appendChild(h);
+
+  const t = document.createElement("p");
+  t.className = "tagline";
+  t.textContent = r.tagline;
+  body.appendChild(t);
+
+  if (r.cover) {
+    const c = document.createElement("img");
+    c.className = "cover";
+    c.src = "img/" + r.cover;
+    c.alt = r.coverAlt || r.name;
+    c.loading = "lazy";
+    body.appendChild(c);
+  }
+
+  if (r.points && r.points.length) {
+    const ul = document.createElement("ul");
+    ul.className = "points";
+    r.points.forEach(function (p) {
+      const li = document.createElement("li");
+      li.textContent = p;
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  }
+
+  if (r.images && r.images.length) {
+    const strip = document.createElement("div");
+    strip.className = "strip";
+    strip.setAttribute("role", "group");
+    strip.setAttribute("aria-label", r.name + " screenshots");
+    r.images.forEach(function (im) {
+      const a = document.createElement("a");
+      a.href = "img/" + im.file;
+      a.target = "_blank";
+      a.rel = "noopener";
+      const i = document.createElement("img");
+      i.src = "img/" + im.file;
+      i.alt = im.alt;
+      i.loading = "lazy";
+      a.appendChild(i);
+      strip.appendChild(a);
+    });
+    body.appendChild(strip);
+  }
+
+  if (r.links && r.links.length) {
+    const wrap = document.createElement("div");
+    wrap.className = "links";
+    r.links.forEach(function (l) {
+      const a = document.createElement("a");
+      a.href = l.url;
+      a.textContent = l.text;
+      a.rel = "noopener";
+      wrap.appendChild(a);
+    });
+    body.appendChild(wrap);
+  }
+
+  el.appendChild(body);
+  list.appendChild(el);
+});
+
+document.getElementById("year").textContent = "© " + new Date().getFullYear();
+</script>
+</body>
+</html>
